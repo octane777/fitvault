@@ -1,3 +1,5 @@
+import ShareButton from './ShareButton.jsx'
+
 const START = {
   outerwear: [10, 5], top: [45, 0], bottom: [45, 100],
   footwear: [80, 100], accessory: [85, 20],
@@ -53,6 +55,7 @@ export default function OutfitBoard({ outfit, setOutfit, budget, setBudget, rupe
 
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <p className="text-2xl font-extrabold">Total {rupees.format(total / 100)}</p>
+        <ShareButton outfit={outfit} />
         <input className="rounded border-2 border-denim bg-tag px-3 py-2" inputMode="numeric"
           aria-label="Budget in rupees" placeholder="Your budget" value={budget}
           onChange={(e) => setBudget(e.target.value.replace(/\D/g, '').slice(0, 6))} />
