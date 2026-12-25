@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import OutfitBoard, { toggle } from './OutfitBoard.jsx'
 
 const API = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
 const CATEGORIES = ['top', 'bottom', 'outerwear', 'footwear', 'accessory']
@@ -23,6 +24,13 @@ export default function App() {
   const [filters, setFilters] = useState({ category: '', fit: '', max_price: '', page: 1 })
   const [result, setResult] = useState({})
   const [attempt, setAttempt] = useState(0)
+  const [budget, setBudget] = useState('')
+  const [outfit, setOutfit] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('outfit')) ?? [] } catch { return [] }
+  })
+  useEffect(() => {
+    try { localStorage.setItem('outfit', JSON.stringify(outfit)) } catch { /* storage blocked */ }
+  }, [outfit])
 
   const query = new URLSearchParams(
     Object.entries(filters).filter(([, v]) => v !== ''),
@@ -52,6 +60,8 @@ export default function App() {
       <h1 className="text-5xl font-extrabold">FitVault</h1>
       <p className="mt-1 mb-6">Loose fits from indie and thrift racks.</p>
 
+      <OutfitBoard outfit={outfit} setOutfit={setOutfit} budget={budget} setBudget={setBudget} rupees={rupees} />
+
       <div className="mb-6 flex flex-wrap gap-3">
         <Select name="Category" value={filters.category} options={CATEGORIES} onChange={set('category')} />
         <Select name="Fit" value={filters.fit} options={FITS} onChange={set('fit')} />
@@ -79,6 +89,9 @@ export default function App() {
                       <p className="text-sm">{label(item.fit)}</p>
                     </div>
                   </a>
+                  <button className={`${control} mt-2 w-full`} onClick={() => setOutfit(toggle(outfit, item))}>
+                    {outfit.some((p) => p.item.id === item.id) ? 'Remove from outfit' : 'Add to outfit'}
+                  </button>
                 </li>
               ))}
             </ul>
