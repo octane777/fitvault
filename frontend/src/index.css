@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --color-concrete: #dde3ea;
+  --color-denim: #17233d;
+  --color-tag: #fbfcf8;
+  --color-stamp: #b82e24;
+}
+
+body { @apply bg-concrete text-denim font-sans; }
