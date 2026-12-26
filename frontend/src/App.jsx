@@ -57,12 +57,14 @@ export default function App() {
   const { data, failed } = result
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-6xl px-4 py-8">
       <Account />
       <h1 className="text-5xl font-extrabold">FitVault</h1>
       <p className="mt-1 mb-6">Loose fits from indie and thrift racks.</p>
 
-      <OutfitBoard outfit={outfit} setOutfit={setOutfit} budget={budget} setBudget={setBudget} rupees={rupees} />
+      <div className="lg:grid lg:grid-cols-[22rem_1fr] lg:items-start lg:gap-8">
+<aside><OutfitBoard outfit={outfit} setOutfit={setOutfit} budget={budget} setBudget={setBudget} rupees={rupees} /></aside>
+<div>
 
       <div className="mb-6 flex flex-wrap gap-3">
         <Select name="Category" value={filters.category} options={CATEGORIES} onChange={set('category')} />
@@ -79,7 +81,7 @@ export default function App() {
         ) : data.items.length === 0 ? <p>Nothing matches. Raise the price or clear a filter.</p>
         : (
           <>
-            <ul className="grid grid-cols-2 gap-5 md:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-5 md:grid-cols-3">
               {data.items.map((item) => (
                 <li key={item.id}>
                   <a href={item.product_url} target="_blank" rel="noreferrer">
@@ -107,6 +109,7 @@ export default function App() {
             )}
           </>
         )}
+    </div></div>
     </main>
   )
 }
