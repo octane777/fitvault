@@ -16,3 +16,7 @@ def test_short_password_rejected():
 
 def test_my_outfits_requires_token():
     assert client.get("/outfits/mine").status_code == 401
+
+
+def test_submit_requires_login():
+    assert client.post("/submissions", json={}).status_code == 401

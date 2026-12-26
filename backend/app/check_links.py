@@ -1,3 +1,6 @@
+import ipaddress
+import socket
+from urllib.parse import urlsplit
 from datetime import datetime, timezone
 
 import httpx
@@ -17,13 +20,26 @@ def next_state(status: str, fails: int, code: int | None, html: str) -> tuple[st
     return status, fails  # temporary or unknown: change nothing
 
 
+def is_public(url: str) -> bool:
+    try:
+        infos = socket.getaddrinfo(urlsplit(url).hostname, 443)
+        return all(ipaddress.ip_address(i[4][0]).is_global for i in infos)
+    except (OSError, ValueError):
+        return False
+
+
 def fetch(client: httpx.Client, url: str) -> tuple[int | None, str]:
     try:
-        res = client.get(url)
-        return res.status_code, res.text
+        for _ in range(4):  # check every redirect hop
+            if not is_public(url):
+                break
+            res = client.get(url)
+            if not res.is_redirect:
+                return res.status_code, res.text
+            url = str(res.url.join(res.headers["location"]))
     except httpx.HTTPError:
-        return None, ""
-
+        pass
+    return None, ""
 
 def main() -> None:
     with SessionLocal() as db:
@@ -34,7 +50,7 @@ def main() -> None:
             .limit(50)
         ).all()
 
-    with httpx.Client(timeout=10, follow_redirects=True) as client:
+    with httpx.Client(timeout=10, follow_redirects=False) as client:
         results = [(item_id, *fetch(client, url)) for item_id, url in rows]
 
     with SessionLocal.begin() as db:
@@ -47,3 +63,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

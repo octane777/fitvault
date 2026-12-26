@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import Account from './Account.jsx'
 import MyOutfits from './MyOutfits.jsx'
 import OutfitBoard, { toggle } from './OutfitBoard.jsx'
+import Sell from './Sell.jsx'
 import Shop from './Shop.jsx'
 
-const TABS = { shop: 'Shop', outfit: 'Outfit', saved: 'Saved' }
+const TABS = { shop: 'Shop', outfit: 'Outfit', saved: 'Saved', sell: 'Sell' }
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
 const readTab = () => (TABS[window.location.hash.slice(1)] ? window.location.hash.slice(1) : 'shop')
 
@@ -48,6 +49,7 @@ export default function App() {
           </div>
         )}
         {tab === 'saved' && <MyOutfits />}
+        {tab === 'sell' && <Sell />}
         <p className="mt-12 text-sm text-zinc-500">Sample catalog with AI-generated images.</p>
       </main>
     </>
