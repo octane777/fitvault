@@ -13,7 +13,7 @@ export default function ShareButton({ outfit }) {
     setStatus({ body, saving: true })
     try {
       const res = await fetch(`${API}/outfits`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
+        method: 'POST', body, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
       })
       if (!res.ok) throw new Error(res.status)
       const { slug } = await res.json()

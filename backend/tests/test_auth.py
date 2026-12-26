@@ -12,3 +12,7 @@ def test_me_requires_token():
 def test_short_password_rejected():
     body = {"email": "a@b.com", "username": "abc", "password": "123"}
     assert client.post("/auth/register", json=body).status_code == 422
+
+
+def test_my_outfits_requires_token():
+    assert client.get("/outfits/mine").status_code == 401

@@ -7,7 +7,7 @@ from app.models import Item, Outfit, OutfitItem
 from app.schemas.outfit import OutfitIn
 
 
-def create_outfit(db: Session, data: OutfitIn) -> Outfit | None:
+def create_outfit(db: Session, data: OutfitIn, user_id: int | None = None) -> Outfit | None:
     ids = [e.item_id for e in data.items]
     found = db.scalars(select(Item).where(Item.id.in_(ids), Item.status == "active")).all()
     # Every item must exist, and only one per category is allowed
@@ -15,7 +15,7 @@ def create_outfit(db: Session, data: OutfitIn) -> Outfit | None:
         return None
 
     by_id = {i.id: i for i in found}
-    outfit = Outfit(title=data.title, slug=secrets.token_urlsafe(8))
+    outfit = Outfit(user_id=user_id, title=data.title, slug=secrets.token_urlsafe(8))
     outfit.entries = [
         OutfitItem(item=by_id[e.item_id], x=e.x, y=e.y, z_index=z)
         for z, e in enumerate(data.items)

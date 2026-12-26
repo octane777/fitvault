@@ -36,3 +36,11 @@ def current_user(
     if user is None:
         raise error
     return user
+
+
+def optional_user(creds: HTTPAuthorizationCredentials | None = Depends(bearer),
+                  db: Session = Depends(get_db)) -> User | None:
+    try:
+        return current_user(creds, db)
+    except HTTPException:
+        return None
