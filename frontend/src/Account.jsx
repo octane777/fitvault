@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import MyOutfits from './MyOutfits.jsx'
 
 const API = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
-const box = 'rounded border-2 border-denim bg-tag px-3 py-1'
+const box = 'rounded border border-zinc-300 rounded-md bg-tag px-3 py-1'
 const errors = {
   401: 'Wrong email or password.', 409: 'Email or username already taken.',
   422: 'Check your email, username (3+ letters or numbers) and password (8+ characters).',
@@ -57,7 +56,7 @@ export default function Account() {
   }
 
   if (user) {
-    return <p className="mb-3 text-right"><MyOutfits /> {user.username} <button className="underline" onClick={logout}>Log out</button></p>
+    return <p className="mb-3 text-right">{user.username} <button className="underline" onClick={logout}>Log out</button></p>
   }
 
   return (

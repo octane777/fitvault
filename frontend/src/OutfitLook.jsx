@@ -7,7 +7,7 @@ export default function OutfitLook({ items, onRemove }) {
         const item = items.find((i) => i.category === slot)
         const size = slot === 'bottom' ? 'col-span-2 mx-auto w-1/2' : ''
         return (
-          <figure key={slot} className={`${size} border-2 border-denim bg-white text-center text-sm`}>
+          <figure key={slot} className={`${size} border border-zinc-300 rounded-md bg-white text-center text-sm`}>
             {item ? (
               <>
                 <img src={item.image_url} alt={item.title} className="aspect-square w-full object-contain" />

@@ -29,7 +29,7 @@ export default function SharedOutfit({ slug }) {
           <div className="relative h-96 border-2 border-dashed border-denim bg-tag">
             {data.entries.map(({ item, x, y }) => (
               <a key={item.id} href={item.product_url} target="_blank" rel="noreferrer"
-                className="absolute h-32 w-24 border-2 border-denim bg-concrete"
+                className="absolute h-32 w-24 border border-zinc-300 rounded-md bg-concrete"
                 style={{ left: `calc((100% - 6rem) * ${x / 100})`, top: `calc((100% - 8rem) * ${y / 100})` }}>
                 <img src={item.image_url} alt={item.title} className="h-full w-full object-cover" />
                 <span className="absolute inset-x-0 bottom-0 bg-tag text-xs">{item.title}</span>

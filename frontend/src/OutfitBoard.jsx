@@ -22,7 +22,7 @@ export default function OutfitBoard({ outfit, setOutfit, budget, setBudget, rupe
   return (
     <section className="mb-8">
       <Stylist budget={budget} onPick={(items) => setOutfit(items.reduce(toggle, []))} />
-      <input className="mb-3 w-full rounded border-2 border-denim bg-tag px-3 py-2" inputMode="numeric"
+      <input className="mb-3 w-full rounded border border-zinc-300 rounded-md bg-tag px-3 py-2" inputMode="numeric"
         aria-label="Budget in rupees" placeholder="Your budget in rupees" value={budget}
         onChange={(e) => setBudget(e.target.value.replace(/\D/g, '').slice(0, 6))} />
       <OutfitLook items={outfit.map((p) => p.item)} onRemove={(item) => setOutfit(toggle(outfit, item))} />

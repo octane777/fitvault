@@ -27,7 +27,7 @@ export default function ShareButton({ outfit }) {
 
   return (
     <>
-      <button className="rounded border-2 border-denim bg-denim px-3 py-2 text-tag disabled:opacity-50"
+      <button className="rounded border border-zinc-300 rounded-md bg-denim px-3 py-2 text-tag disabled:opacity-50"
         disabled={outfit.length === 0 || current.saving} onClick={share}>
         {current.saving ? 'Saving' : 'Share outfit'}
       </button>
