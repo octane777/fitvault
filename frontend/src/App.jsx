@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Account from './Account.jsx'
 import OutfitBoard, { toggle } from './OutfitBoard.jsx'
 
 const API = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
@@ -57,6 +58,7 @@ export default function App() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
+      <Account />
       <h1 className="text-5xl font-extrabold">FitVault</h1>
       <p className="mt-1 mb-6">Loose fits from indie and thrift racks.</p>
 
