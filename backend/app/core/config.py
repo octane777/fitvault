@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     database_url: str
     jwt_secret: str = Field(min_length=32)
     cors_origins: str = "http://localhost:5173"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     @field_validator("database_url")
     @classmethod
